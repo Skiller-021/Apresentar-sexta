@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Nutrição Digital - Dicas e informações sobre a importância da hidratação para a saúde e o bem-estar."/>
+  <meta name="keywords" content="hidratação, nutrição, saúde, água, bem-estar"/>
+  <meta name="author" content="Nutrição Digital"/>
+  <title>Nutrição Digital - Hidratação</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <link rel="shortcut icon" href="imagens/alface.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    }
+    .hero-bg {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      animation: heroFadeIn 1.5s ease-out;
+    }
+    @keyframes heroFadeIn {
+      0% { opacity: 0; transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .nav-container {
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      border-bottom: 2px solid #14b8a6;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+    }
+    .nav-link {
+      color: #1f2937;
+      font-weight: 600;
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+    .nav-link:hover, .nav-link:focus {
+      color: #14b8a6;
+      background-color: #f1f5f9;
+      border-radius: 8px;
+    }
+    .nav-link:focus {
+      outline: 2px solid #14b8a6;
+      outline-offset: 2px;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 1rem;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #14b8a6;
+      margin: 2px 0;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+    .search-container {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+      margin: 0 1rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 3.5rem 0.5rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+    }
+    .search-icon, .mic-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6b7280;
+      cursor: pointer;
+    }
+    .search-icon {
+      right: 2rem;
+    }
+    .mic-icon {
+      right: 0.75rem;
+    }
+    .mic-icon.active {
+      color: #dc2626;
+    }
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+    }
+    .search-results.active {
+      display: block;
+    }
+    .search-result-item {
+      padding: 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .search-result-item:hover, .search-result-item:focus {
+      background-color: #f1f5f9;
+    }
+    .search-result-item:focus {
+      outline: 2px solid #14b8a6;
+    }
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #ffffff;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .nav-link {
+        padding: 1rem;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .search-container {
+        margin: 0.5rem 1rem;
+        max-width: none;
+      }
+    }
+    html {
+      scroll-padding-top: 80px;
+    }
+    .chatbot-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .chatbot {
+      width: 360px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+      display: none;
+      flex-direction: column;
+      transform-origin: bottom right;
+      animation: chatPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    @keyframes chatPop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .chatbot-header {
+      background: linear-gradient(90deg, #10B981, #059669);
+      color: white;
+      padding: 14px;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .chatbot-body {
+      padding: 14px;
+      max-height: 400px;
+      overflow-y: auto;
+      background: #f9fafb;
+    }
+    .chatbot-body p {
+      margin: 8px 0;
+    }
+    .chatbot-body p strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .chatbot-input {
+      padding: 14px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .chatbot-toggle, .social-toggle {
+      background: linear-gradient(145deg, #10B981, #059669);
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .chatbot-toggle:hover, .chatbot-toggle:focus, .social-toggle:hover, .social-toggle:focus {
+      transform: rotate(360deg) scale(1.15);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.5);
+    }
+    .chatbot-toggle:focus, .social-toggle:focus {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+    .bot-message, .user-message {
+      padding: 12px 16px;
+      border-radius: 20px;
+      max-width: 85%;
+      word-wrap: break-word;
+      margin-bottom: 10px;
+      animation: messageSlide 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    .bot-message {
+      background: #f0fdf4;
+      align-self: flex-start;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+    }
+    .user-message {
+      background: #dcfce7;
+      align-self: flex-end;
+      text-align: right;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+    }
+    @keyframes messageSlide {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .chatbot-body::-webkit-scrollbar {
+      width: 8px;
+    }
+    .chatbot-body::-webkit-scrollbar-thumb {
+      background: linear-gradient(#10B981, #059669);
+      border-radius: 12px;
+    }
+    .clear-chat-btn, .mic-btn {
+      background: #e5e7eb;
+      color: #374151;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .clear-chat-btn:hover, .clear-chat-btn:focus, .mic-btn:hover, .mic-btn:focus {
+      background: #10B981;
+      color: white;
+      transform: scale(1.05);
+    }
+    .clear-chat-btn:focus, .mic-btn:focus {
+      outline: 2px solid #14b8a6;
+    }
+    .mic-btn.active {
+      background: #dc2626;
+      color: white;
+    }
+    .content-text {
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      color: #374151;
+    }
+    .content-text p {
+      margin-bottom: 1.25rem;
+    }
+    .content-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .content-text h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .content-text ul, .content-text ol {
+      padding-left: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .content-text ul li, .content-text ol li {
+      margin-bottom: 0.75rem;
+    }
+    .content-image {
+      width: 900px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin: 1.5rem auto;
+      display: block;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+    .content-image:hover {
+      transform: scale(1.02);
+    }
+    .highlight {
+      background-color: #fef08a;
+      transition: background-color 1s ease;
+    }
+    .hydration-chart-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      text-align: center;
+    }
+    .notification-prompt {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #ffffff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+    .notification-prompt button {
+      background: #10B981;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      margin-left: 1rem;
+      cursor: pointer;
+    }
+    .notification-prompt button:hover {
+      background: #059669;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <!-- Header -->
+  <header class="fixed top-0 w-full nav-container z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-teal-600">Nutrição Digital</h1>
+      <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar no site..." aria-label="Pesquisar conteúdo sobre hidratação"/>
+        <svg class="search-icon h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <svg class="mic-icon h-5 w-5" id="searchMic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Ativar entrada de voz para pesquisa" role="button" tabindex="0">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+        </svg>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Alternar menu de navegação" role="button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav class="nav-menu" id="navMenu" role="navigation">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="Alimentação.html" class="nav-link">Alimentação</a>
+        <a href="hidrata.html" class="nav-link" aria-current="page">Hidratação</a>
+        <a href="dicas.html" class="nav-link">Dicas</a>
+        <a href="planos.html" class="nav-link">Planos Mensais</a>
+      </nav>
+    </div>
+  </header>
+  <section id="home" class="hero-bg h-screen flex items-center justify-center text-white">
+    <div class="text-center px-4">
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-4 animate-pulse">Hidratação com Nutrição Digital</h2>
+    </div>
+  </section>
+  <section id="hidratacao" class="py-20 bg-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6 text-teal-600">Hidratação</h2>
+      <div class="content-text">
+        <h3>Importância da Hidratação</h3>
+        <p>A hidratação é fundamental para o funcionamento adequado do nosso corpo, mas muitas vezes esquecemos desse importante nutriente: a água. Além de suas funções essenciais, a água também está relacionada com a melhora no desempenho de atividades intelectuais.</p>
+        <br><img src="imagens/hermesonpreto.png" alt="Estudante com garrafa de água em uma mesa de estudos" class="content-image">
+       <br> <p>Um estudo realizado na Grã-Bretanha com 447 estudantes de psicologia observou que aqueles que levaram água para os exames tiveram melhor desempenho do que os que não levaram. Os pesquisadores sugerem que a água pode reduzir a ansiedade, favorecendo a realização das provas. Outros estudos indicam que a desidratação prejudica o desempenho cognitivo, enquanto a hidratação adequada o melhora. Portanto, manter-se hidratado durante aulas, estudos e provas é essencial para melhorar a concentração e a compreensão do conteúdo.</p>
+        <h3>Como Não Esquecer de Beber Água?</h3>
+        <p>Lembrar de beber água durante o dia pode ser desafiador quando estamos concentrados em nossas atividades. No entanto, tornar a ingestão de água um hábito é fundamental. Aqui estão algumas dicas:</p>
+       <br> <img src="imagens/monstrinhosbebendoagua.jpg" alt="Criança bebendo água de uma garrafa" class="content-image">
+       <br> <ul>
+          <li>Leve uma garrafinha de água para a escola. Durante as aulas, não é possível se ausentar com frequência, então ter uma garrafa por perto garante a hidratação.</li>
+          <li>Mantenha a garrafinha ou copo com água próximo a você durante os estudos em casa. Essa medida ajuda a lembrar de beber água regularmente.</li>
+          <li>Utilize a tecnologia a seu favor. Existem aplicativos que lembram você de beber água em intervalos regulares. Caso prefira, ajuste o despertador para lembrar de se hidratar.</li>
+        </ul>
+        <h3>Horários Regulares para Hidratação</h3>
+        <p>Estabeleça horários fixos ao longo do dia (por exemplo, a cada 1-2 horas) para tomar água, especialmente durante estudos ou atividades intensas. Isso ajuda a criar um hábito consistente e garante que você mantenha seu corpo hidratado ao longo do dia.</p>
+       <br> <img src="imagens/garrafarelogio.webp" alt="Relógio ao lado de uma garrafa de água simbolizando horários de hidratação" class="content-image">
+       <br> <h3>Combine Hidratação com Alimentação Saudável</h3>
+        <p>Além das frutas ricas em água, como melancia (92% de água), melão (90% de água), morango (90% de água), abacaxi (87% de água) e kiwi (84% de água), adicione outros alimentos hidratantes à sua dieta. Pepino (96% de água), laranja (87% de água) e cenoura (90% de água) são excelentes opções para diversificar a alimentação e manter a hidratação.</p>
+        <br> <img src="imagens/fruytasagua.jpeg" alt="">
+        <br><h3>Frutas Ricas em Água</h3>
+        <p>As cinco frutas ricas em água apresentadas na imagem são ótimas opções para hidratação e nutrição. A melancia contém 92% de água, sendo uma escolha refrescante e leve. O melão oferece 90% de água, contribuindo para a hidratação com seu sabor doce. O morango também possui 90% de água, além de ser rico em vitaminas. O abacaxi contém 87% de água e adiciona um toque tropical à dieta. Por fim, o kiwi oferece 84% de água, sendo uma fruta nutritiva e saborosa. Todas essas frutas são ideais para manter o corpo hidratado, especialmente em dias quentes!</p>
+        <h3>Atenção às Crianças no Verão</h3>
+        <p>É fundamental monitorar a hidratação das crianças, especialmente no verão. Ofereça água ou água de coco em pequenas quantidades ao longo do dia, principalmente durante brincadeiras ao ar livre, para evitar a desidratação e manter a energia.</p>
+        <br><img src="imagens/criançãmonitora.jpg" alt="Criança bebendo água" class="content-image">
+        <br><h3>Sinais de Desidratação</h3>
+        <p>Reconhecer os sinais de desidratação é crucial para agir rapidamente. Sintomas como boca seca, urina escura, fadiga, dor de cabeça, tonturas e desregulação intestinal indicam a necessidade de ingerir líquidos imediatamente. Conforme destacado pela nutricionista Anaxágora Conceição, a reposição de água e sais minerais é essencial para evitar complicações.</p>
+       <br> <img src="imagens/sinaisdesidatra.webp" alt="Sinal de alerta com uma garrafa de água" class="content-image">
+        <br><h3>Personalize a Ingestão de Água</h3>
+        <p>A Organização Mundial da Saúde (OMS) recomenda um consumo médio diário de dois litros de água, mas essa quantidade pode variar conforme peso, nível de atividade física e condições climáticas, especialmente no verão. Consulte um nutricionista para ajustar a ingestão de água às suas necessidades específicas.</p>
+        <h3>Atividades Físicas e Hidratação</h3>
+        <p>Beba água antes, durante e após exercícios físicos para repor os sais minerais perdidos pelo suor. Água de coco é uma ótima opção para hidratação e reposição de minerais, como o potássio, conforme sugerido pela nutricionista Anaxágora Conceição.</p>
+        <br><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80" alt="Pessoa se hidratando durante exercício físico" class="content-image">
+       <br> <h3>Sobre o Verão</h3>
+        <p>Beba água! O verão está chegando, e o organismo perde muita água e sais minerais devido ao calor. Nesse período, é fundamental cuidar da alimentação e aumentar a ingestão de líquidos para evitar a desidratação, esclarece a nutricionista Anaxágora Conceição, especialista em nutrição clínica e esportiva, que atua na Maternidade Nossa Senhora de Lourdes (MNSL), gerenciada pela Secretaria de Estado da Saúde (SES).</p>
+        <p>A nutricionista destaca que, com o calor excessivo, é importante preocupar-se com a hidratação correta do corpo, que precisa de mais líquido para manter a temperatura adequada. “Pode-se ingerir sucos, chás gelados e água de coco. Essa última é uma ótima opção para a hidratação e para a reposição de minerais como o potássio, geralmente perdido pela transpiração,” atenta a nutricionista.</p>
+        <p>Segundo Anaxágora, a ingestão de líquidos nos dias mais quentes, como a água, evita o risco de desidratação, que pode levar a cansaço, dor de cabeça, desregulação intestinal, tonturas e outros males. A OMS recomenda um consumo médio diário de dois litros de água para a manutenção do corpo hidratado e saudável. Lembrando que a quantidade ideal varia conforme o peso corporal e outros fatores, como as atividades realizadas. Para as crianças, ela ressalta que esta quantidade é um pouco menor, de quatro a seis copos ao dia.</p>
+        <br><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Praia no verão com uma garrafa de água" class="content-image">
+       <br> <h3>Educação Digital: Acompanhe Sua Hidratação</h3>
+        <p>Crie lembretes visuais ou gráficos para rastrear sua ingestão de água e torná-la mais envolvente. Abaixo, você pode usar o gráfico de progresso de hidratação para monitorar sua meta diária de consumo de água (exemplo: 2 litros).</p>
+        <div class="hydration-chart-container">
+          <canvas id="hydrationChart" width="400" height="200"></canvas>
+          <div class="mt-4">
+            <input type="number" id="waterInput" class="p-2 border rounded-lg" placeholder="Adicione água (ml)" min="0">
+            <button onclick="updateHydrationChart()" class="bg-teal-600 text-white p-2 rounded-lg ml-2">Adicionar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Dicas -->
+  <section id="dicas" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6 text-teal-600">Dicas para uma Hidratação Saudável</h2>
+      <div class="content-text">
+        <ul class="list-disc text-left">
+          <li><strong>Leve uma garrafa reutilizável</strong>: Tenha sempre uma garrafa de água com você para facilitar a hidratação.</li>
+          <li><strong>Adicione sabor natural</strong>: Use fatias de limão, pepino ou hortelã para tornar a água mais atraente.</li>
+          <li><strong>Defina lembretes</strong>: Use aplicativos ou alarmes para lembrar de beber água a cada hora.</li>
+          <li><strong>Combine com frutas</strong>: Consuma frutas ricas em água, como melancia e laranja, para complementar a hidratação.</li>
+          <li><strong>Monitore sinais</strong>: Fique atento a sintomas de desidratação, como boca seca ou fadiga, e beba água imediatamente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- Contato -->
+  <footer id="contato" class="py-16 bg-gray-800 text-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-4">Entre em Contato</h2>
+        <p class="text-lg mb-4">Tem dúvidas sobre hidratação ou nutrição? Envie-nos um e-mail!</p>
+        <p class="text-lg mb-6"><a href="mailto:contato@nutricaodigital.com" class="underline hover:text-green-400 transition-colors duration-300">contato@nutricaodigital.com</a></p>
+        <div class="footer-links mb-6">
+          <a href="index.html" class="hover:underline">Início</a>
+          <a href="Alimentação.html" class="hover:underline">Alimentação</a>
+          <a href="hidrata.html" class="hover:underline">Hidratação</a>
+          <a href="dicas.html" class="hover:underline">Dicas</a>
+          <a href="contato.html" class="hover:underline">Contato</a>
+          <a href="planos.html" class="hover:underline">Planos Mensais</a>
+        </div>
+        <div class="social-icons mb-6">
+          <a href="https://www.facebook.com/nutricaodigital" aria-label="Siga-nos no Facebook"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z" /></svg></a>
+          <a href="https://www.instagram.com/nutricao.digitalbrasil" aria-label="Siga-nos no Instagram"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2zm5 7a2 2 0 100-4 2 2 0 000 4zm4-7h1" /></svg></a>
+          <a href="https://twitter.com/nutricaodigital" aria-label="Siga-nos no Twitter"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.896 6.167 12 7.77v1.24c-4.914.654-9.131-2.058-9.131-7 0-.01.007-.009.022 0a4.92 4.92 0 003.11 1.68A4.92 4.92 0 013 8.61c0 1.72.683 3.36 1.896 4.57A4.92 4.92 0 014 15.5c0 2.74 2.22 4.96 4.96 4.96 1.04 0 2-.32 2.83-.88-.02.02 2.22.66 4.45.18a4.92 4.92 0 002.83-4.45c0-.67-.13-1.31-.37-1.9h1.49c1.26 0 2.31-.94 2.48-2.18.18-1.24-.48-2.43-1.62-3.03.63-.74.99-1.67.99-2.67 0-.58-.12-1.13-.34-1.64z" /></svg></a>
+        </ đông
+      </div>
+      <p class="text-sm">© 2025 Nutrição Digital. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <!-- Chatbot -->
+  <div class="chatbot-container">
+    <a href="https://chat.whatsapp.com/C2GjpcH7wzHIrXjfVe6RTi" target="_blank" class="social-toggle" aria-label="Abrir WhatsApp da Nutrição Digital" role="button" tabindex="0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12c0 1.87.51 3.65 1.43 5.23L2 22l4.77-1.43A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm3.61 15.21A6.97 6.97 0 0112 19c-1.72 0-3.33-.61-4.57-1.64l-.33-.2-2.82.84.85-2.78-.21-.34A6.97 6.97 0 015 12c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.93-.78 3.68-2.05 4.95l-.34.26z"/>
+        <path d="M16.75 13.96c-.25-.13-1.47-.73-1.7-.82-.22-.09-.38-.13-.55.13-.17.25-.63.82-.76.99-.13.17-.25.25-.58.08-.33-.17-1.39-.54-2.65-1.73-1.23-1.15-2.06-2.56-2.31-2.98-.25-.42-.03-.63.19-.85.2-.2.29-.51.43-.76.14-.25.07-.46-.03-.65-.1-.19-.43-.82-.58-1.12-.14-.3-.29-.25-.41-.26h-.43c-.14 0-.32 0-.49.25-.17.25-.65.85-.65 2.07 0 1.22.88 2.39 1 2.54.12.15 1.73 2.64 4.2 3.7.58.25 1.03.4 1.39.51.58.18.95.15 1.09-.13.14-.28.62-.65.8-.89.18-.24.36-.2.25-.29-.11-.09-.49-.29-.74-.41z"/>
+      </svg>
+    </a>
+    <a href="https://www.instagram.com/nutricao.digitalbrasil?igsh=MWQ4ZnY0NHB5eHV2" target="_blank" class="social-toggle" aria-label="Abrir Instagram da Nutrição Digital" role="button" tabindex="0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    </a>
+    <div class="chatbot flex flex-col" id="chatbot" aria-hidden="true">
+      <div class="chatbot-header">
+        <span>Nutri Assistente</span>
+        <button onclick="toggleChatbot()" aria-label="Fechar chatbot">✕</button>
+      </div>
+      <div class="chatbot-body flex flex-col" id="chatbotBody"></div>
+      <div class="chatbot-input">
+        <input type="text" id="chatbotInput" class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" placeholder="Digite sua pergunta..." aria-label="Digite sua pergunta para o assistente de nutrição"/>
+        <button class="mic-btn" id="chatbotMic" aria-label="Ativar entrada de voz para o chatbot" role="button" tabindex="0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+        </button>
+        <button class="clear-chat-btn" onclick="clearChat()" aria-label="Limpar histórico do chat">Limpar</button>
+      </div>
+    </div>
+    <div class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()" aria-label="Abrir ou fechar chatbot" role="button" tabindex="0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+    </div>
+  </div>
+  <!-- Notification Prompt -->
+  <div class="notification-prompt" id="notificationPrompt">
+    <p>Receba dicas de nutrição e receitas diretamente no seu navegador!</p>
+    <button onclick="subscribeToNotifications()">Ativar Notificações</button>
+    <button onclick="document.getElementById('notificationPrompt').style.display='none'">Fechar</button>
+  </div>
+  <script>
+    let userName = null;
+    let waterIntake = 0;
+    const dailyGoal = 2000; // Meta de 2 litros (2000ml)
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isChatbotMicActive = false;
+    let isSearchMicActive = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'pt-BR';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript.trim();
+        if (isChatbotMicActive) {
+          const chatbotInput = document.getElementById('chatbotInput');
+          chatbotInput.value = transcript;
+          handleUserInput();
+        } else if (isSearchMicActive) {
+          const searchInput = document.getElementById('searchInput');
+          searchInput.value = transcript;
+          performSearch();
+        }
+      };
+
+      recognition.onerror = function(event) {
+        console.error('Speech recognition error:', event.error);
+        addMessage('Desculpe, não consegui entender o áudio. Tente novamente ou digite sua pergunta.');
+        stopSpeechRecognition();
+      };
+
+      recognition.onend = function() {
+        stopSpeechRecognition();
+      };
+    }
+
+    function stopSpeechRecognition() {
+      if (recognition) {
+        recognition.stop();
+        isChatbotMicActive = false;
+        isSearchMicActive = false;
+        document.getElementById('chatbotMic').classList.remove('active');
+        document.getElementById('searchMic').classList.remove('active');
+      }
+    }
+
+    function toggleChatbotMic() {
+      if (!SpeechRecognition) {
+        addMessage('Desculpe, a entrada de voz não é suportada neste navegador.');
+        return;
+      }
+      if (isChatbotMicActive) {
+        stopSpeechRecognition();
+      } else {
+        if (isSearchMicActive) stopSpeechRecognition();
+        isChatbotMicActive = true;
+        document.getElementById('chatbotMic').classList.add('active');
+        recognition.start();
+      }
+    }
+
+    function toggleSearchMic() {
+      if (!SpeechRecognition) {
+        alert('Desculpe, a entrada de voz não é suportada neste navegador.');
+        return;
+      }
+      if (isSearchMicActive) {
+        stopSpeechRecognition();
+      } else {
+        if (isChatbotMicActive) stopSpeechRecognition();
+        isSearchMicActive = true;
+        document.getElementById('searchMic').classList.add('active');
+        recognition.start();
+      }
+    }
+
+    function toggleChatbot() {
+      const chatbot = document.getElementById('chatbot');
+      const isHidden = chatbot.getAttribute('aria-hidden') === 'true';
+      chatbot.style.display = isHidden ? 'flex' : 'none';
+      chatbot.setAttribute('aria-hidden', !isHidden);
+      if (isHidden && !document.getElementById('chatbotBody').hasChildNodes()) {
+        addMessage('Olá! Qual é o seu nome?');
+      }
+    }
+
+    function addMessage(message, isUser = false) {
+      const chatbotBody = document.getElementById('chatbotBody');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = isUser ? 'user-message' : 'bot-message';
+      messageDiv.innerHTML = isUser ? `<strong>Você:</strong> ${message}` : `<strong>Assistente Nutri:</strong> ${message}`;
+      chatbotBody.appendChild(messageDiv);
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    function clearChat() {
+      const chatbotBody = document.getElementById('chatbotBody');
+      chatbotBody.innerHTML = '';
+      userName = null;
+      addMessage('Olá! Qual é o seu nome?');
+    }
+
+    function handleUserInput() {
+      const input = document.getElementById('chatbotInput');
+      const message = input.value.trim();
+      if (!message || message.length < 2) return;
+      addMessage(message, true);
+      input.value = '';
+      if (!userName) {
+        userName = message;
+        setTimeout(() => {
+          addMessage(`Prazer em conhecê-lo, ${userName}! Como posso ajudar com sua nutrição ou hidratação hoje?`);
+        }, 500);
+        return;
+      }
+      setTimeout(() => {
+        let response;
+        const lowerMessage = message.toLowerCase();
+        if (lowerMessage.includes('nutrição') || lowerMessage.includes('alimentação')) {
+          response = `Oi, ${userName}! Uma nutrição equilibrada é a base para uma vida saudável. Inclua uma variedade de alimentos como frutas, vegetais, grãos integrais, proteínas magras e gorduras saudáveis. Quer um exemplo de cardápio diário?`;
+        } else if (lowerMessage.includes('hidratação') || lowerMessage.includes('água')) {
+          response = `Hidratação é essencial, ${userName}! Beba cerca de 2-3 litros de água por dia, dependendo do seu peso e atividade física. Chás sem açúcar e água com limão também são ótimas opções! Tente manter horários regulares para beber água, como a cada 1-2 horas.`;
+        } else if (lowerMessage.includes('vitaminas') || lowerMessage.includes('suplementos')) {
+          response = `Vitaminas são fundamentais, ${userName}! Consuma alimentos como espinafre (vitamina A), laranjas (vitamina C) e amêndoas (vitamina E). Suplementos só devem ser usados com orientação profissional.`;
+        } else if (lowerMessage.includes('desidratação')) {
+          response = `Boa pergunta, ${userName}! Sinais de desidratação incluem boca seca, urina escura, fadiga, tonturas e dor de cabeça. Beba água ou água de coco imediatamente para repor líquidos e sais minerais.`;
+        } else if (lowerMessage.includes('verão') || lowerMessage.includes('calor')) {
+          response = `No verão, ${userName}, a hidratação é ainda mais importante! Beba cerca de 2 litros de água por dia, ou mais se estiver ativo. Água de coco é ótima para repor potássio perdido no suor.`;
+        } else if (lowerMessage.includes('crianças')) {
+          response = `Para crianças, ${userName}, ofereça água ou água de coco em pequenas quantidades ao longo do dia, especialmente durante brincadeiras ao ar livre. Elas precisam de 4 a 6 copos por dia para se manterem hidratadas.`;
+        } else if (lowerMessage.includes('frutas')) {
+          response = `Frutas como melancia, melão e morango são ricas em água, ${userName}! Por exemplo, a melancia tem 92% de água e é perfeita para hidratação. Quer saber mais sobre alguma fruta específica?`;
+        } else {
+          response = `Desculpa, ${userName}, não entendi. Posso ajudar com dicas sobre nutrição, hidratação, vitaminas, desidratação ou cuidados no verão. Qual é sua dúvida?`;
+        }
+        addMessage(response);
+      }, 500);
+    }
+
+    function performSearch() {
+      const searchInput = document.getElementById('searchInput').value.trim().toLowerCase();
+      const searchResults = document.getElementById('searchResults');
+      searchResults.innerHTML = '';
+      searchResults.classList.remove('active');
+
+      if (!searchInput) return;
+
+      const contentElements = document.querySelectorAll('.content-text p, .content-text h2, .content-text h3, .content-text li, .content-image');
+      const results = [];
+
+      contentElements.forEach(element => {
+        if (element.tagName === 'IMG') {
+          const altText = element.alt.toLowerCase();
+          if (altText.includes(searchInput)) {
+            results.push({
+              type: 'image',
+              content: element.alt,
+              element: element
+            });
+          }
+        } else {
+          const text = element.textContent.toLowerCase();
+          if (text.includes(searchInput)) {
+            results.push({
+              type: 'text',
+              content: element.textContent,
+              element: element
+            });
+          }
+        }
+      });
+
+      if (results.length === 0) {
+        const resultItem = document.createElement('div');
+        resultItem.className = 'search-result-item';
+        resultItem.textContent = 'Nenhum resultado encontrado.';
+        searchResults.appendChild(resultItem);
+      } else {
+        results.forEach((result, index) => {
+          const resultItem = document.createElement('div');
+          resultItem.className = 'search-result-item';
+          resultItem.setAttribute('role', 'option');
+          resultItem.setAttribute('id', `search-result-${index}`);
+          const snippet = result.content.length > 100 ? result.content.substring(0, 100) + '...' : result.content;
+          resultItem.textContent = result.type === 'image' ? `Imagem: ${snippet}` : snippet;
+          resultItem.addEventListener('click', () => {
+            result.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            removeHighlights();
+            result.element.classList.add('highlight');
+            setTimeout(() => result.element.classList.remove('highlight'), 3000);
+            searchResults.classList.remove('active');
+            document.getElementById('searchInput').value = '';
+          });
+          searchResults.appendChild(resultItem);
+        });
+      }
+      searchResults.classList.add('active');
+    }
+
+    function removeHighlights() {
+      document.querySelectorAll('.highlight').forEach(el => el.classList.remove('highlight'));
+    }
+
+    function subscribeToNotifications() {
+      if ('serviceWorker' in navigator && 'PushManager' in window) {
+        navigator.serviceWorker.register('/service-worker.js').then(registration => {
+          registration.pushManager.subscribe({ userVisibleOnly: true }).then(subscription => {
+            console.log('Usuário inscrito para notificações:', subscription);
+            document.getElementById('notificationPrompt').style.display = 'none';
+            sendSubscriptionToServer(subscription);
+          }).catch(error => {
+            console.error('Erro ao inscrever para notificações:', error);
+          });
+        });
+      } else {
+        console.warn('Notificações push não são suportadas neste navegador.');
+      }
+    }
+
+    function sendSubscriptionToServer(subscription) {
+      fetch('/subscribe', {
+        method: 'POST',
+        body: JSON.stringify(subscription),
+        headers: { 'Content-Type': 'application/json' }
+      }).then(response => {
+        console.log('Assinatura enviada ao servidor:', response);
+      }).catch(error => {
+        console.error('Erro ao enviar assinatura:', error);
+      });
+    }
+
+    function updateHydrationChart() {
+      const waterInput = document.getElementById('waterInput').value;
+      if (waterInput && waterInput > 0) {
+        waterIntake += parseInt(waterInput);
+        drawHydrationChart();
+        document.getElementById('waterInput').value = '';
+      }
+    }
+
+    function drawHydrationChart() {
+      const canvas = document.getElementById('hydrationChart');
+      const ctx = canvas.getContext('2d');
+      const percentage = Math.min((waterIntake / dailyGoal) * 100, 100);
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      ctx.beginPath();
+      ctx.arc(200, 100, 80, 0, 2 * Math.PI);
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 20;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(200, 100, 80, -Math.PI / 2, (-Math.PI / 2) + (2 * Math.PI * percentage / 100));
+      ctx.strokeStyle = '#10B981';
+      ctx.lineWidth = 20;
+      ctx.stroke();
+      
+      ctx.font = '20px Poppins';
+      ctx.fillStyle = '#374151';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${Math.round(percentage)}%`, 200, 100);
+      ctx.font = '16px Poppins';
+      ctx.fillText(`${waterIntake}ml / ${dailyGoal}ml`, 200, 130);
+    }
+
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+
+    document.getElementById('chatbotInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        handleUserInput();
+      }
+    });
+
+    document.getElementById('chatbotToggle').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleChatbot();
+      }
+    });
+
+    document.getElementById('chatbotMic').addEventListener('click', toggleChatbotMic);
+    document.getElementById('chatbotMic').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleChatbotMic();
+      }
+    });
+
+    document.getElementById('searchMic').addEventListener('click', toggleSearchMic);
+    document.getElementById('searchMic').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleSearchMic();
+      }
+    });
+
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        if (href.includes('.html')) {
+          window.location.href = href;
+        } else {
+          const targetId = href.substring(1);
+          const targetElement = document.getElementById(targetId);
+          const headerHeight = document.querySelector('header').offsetHeight;
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - headerHeight,
+              behavior: 'smooth'
+            });
+          }
+        }
+        document.getElementById('navMenu').classList.remove('active');
+        document.getElementById('hamburger').classList.remove('active');
+      });
+    });
+
+    document.getElementById('hamburger').addEventListener('click', () => {
+      const navMenu = document.getElementById('navMenu');
+      const hamburger = document.getElementById('hamburger');
+      navMenu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', debounce(performSearch, 300));
+
+    document.addEventListener('click', (e) => {
+      const searchContainer = document.querySelector('.search-container');
+      if (!searchContainer.contains(e.target)) {
+        document.getElementById('searchResults').classList.remove('active');
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      const searchResults = document.getElementById('searchResults');
+      const resultItems = searchResults.querySelectorAll('.search-result-item');
+      if (!searchResults.classList.contains('active') || resultItems.length === 0) return;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const focused = document.activeElement;
+        const currentIndex = Array.from(resultItems).indexOf(focused);
+        const nextIndex = currentIndex < resultItems.length - 1 ? currentIndex + 1 : 0;
+        resultItems[nextIndex].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const focused = document.activeElement;
+        const currentIndex = Array.from(resultItems).indexOf(focused);
+        const prevIndex = currentIndex > 0 ? currentIndex - 1 : resultItems.length - 1;
+        resultItems[prevIndex].focus();
+      } else if (e.key === 'Escape') {
+        searchResults.classList.remove('active');
+        document.getElementById('searchInput').value = '';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.from('.content-text h2, .content-text h3, .content-text p, .content-text ul, .content-image', {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        stagger: 0.2,
+        scrollTrigger: {
+          trigger: '.content-text',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+      gsap.from('.hydration-chart-container', {
+        opacity: 0,
+        scale: 0.8,
+        duration: 1,
+        scrollTrigger: {
+          trigger: '.hydration-chart-container',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+      setTimeout(() => {
+        document.getElementById('notificationPrompt').style.display = 'block';
+      }, 5000);
+      drawHydrationChart();
+    });
+  </script>
+</body>
+</html>
